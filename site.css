@@ -1,0 +1,41 @@
+@font-face{font-family:"Atkinson";src:url("atkinson.woff2") format("woff2");font-weight:200 800;font-display:swap}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:#1d1f21;font:400 1.0625rem/1.6 "Atkinson",Arial,sans-serif}
+.wrap{max-width:52rem;margin:0 auto;padding:0 1.25rem}
+a{color:#0a4c8b;text-underline-offset:.15em}
+a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #c46a00;outline-offset:2px}
+.skip{position:absolute;left:-999px}
+.skip:focus{left:.5rem;top:.5rem;background:#fff;padding:.5rem}
+header{border-bottom:1px solid #d5d9dd}
+header .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:.2rem 1.5rem;padding-block:.9rem}
+header .site{font-weight:700;color:#1d1f21;text-decoration:none}
+nav ul{list-style:none;display:flex;flex-wrap:wrap;gap:0 1.1rem;margin:0;padding:0}
+nav a{display:inline-block;padding:.35rem 0;text-decoration:none}
+nav a:hover{text-decoration:underline}
+nav a[aria-current]{color:#1d1f21;font-weight:700}
+main.wrap{padding-top:2rem;padding-bottom:3rem}
+h1{font-size:1.9rem;line-height:1.25;margin:0 0 .4rem}
+h2{clear:right;font-size:1.35rem;line-height:1.3;margin:2.4rem 0 .6rem}
+h3{font-size:1.08rem;margin:1.5rem 0 .3rem}
+p{margin:0 0 .9rem}
+.role{color:#4b5359;margin-bottom:1.2rem}
+ul{padding-left:1.25rem;margin:.4rem 0 1rem}
+li{margin:.4rem 0}
+.rows{list-style:none;padding:0}
+.rows li{display:grid;gap:0 1.25rem;margin:.75rem 0}
+@media(min-width:38rem){.rows li{grid-template-columns:9.5rem 1fr}}
+.rows .d{color:#4b5359}
+.links{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:.1rem 1.25rem}
+.links li{margin:.15rem 0}
+.photo{float:right;width:min(11rem,38%);height:auto;margin:0 0 1rem 1.5rem}
+@media(max-width:36rem){.photo{float:none;display:block;width:8rem;margin:0 0 1rem}}
+.find{display:grid;gap:.8rem;margin:1rem 0}
+@media(min-width:38rem){.find{grid-template-columns:1.5fr 1fr}}
+label{display:block;font-weight:700;margin-bottom:.2rem}
+input,select{font:inherit;width:100%;min-height:2.75rem;padding:.4rem .6rem;border:1px solid #6b7379;border-radius:3px;background:#fff;color:inherit}
+.pubs{list-style:none;padding:0}
+.pubs li{margin:.7rem 0}
+footer{border-top:1px solid #d5d9dd;color:#4b5359;padding-block:1.2rem 2rem;font-size:1rem}
+[hidden]{display:none!important}
+@media print{nav,.find,.skip,footer{display:none}}
