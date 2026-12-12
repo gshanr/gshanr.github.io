@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projects | Gowri Sankar Ramachandran</title>
+<meta name="description" content="Projects from my master's thesis to today: IoT, LoRaWAN security, blockchain, COVID-19 risk, web security and software supply chain security.">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap">
+<a class="site" href="index.html">Gowri Sankar Ramachandran</a>
+<nav aria-label="Main"><ul><li><a href="index.html">Home</a></li><li><a href="research.html">Research</a></li><li><a href="projects.html" aria-current="page">Projects</a></li><li><a href="publications.html">Publications</a></li><li><a href="talks.html">Talks</a></li><li><a href="industry.html">Industry</a></li><li><a href="teaching.html">Teaching</a></li><li><a href="cv.html">CV</a></li></ul></nav>
+</div></header>
+<main class="wrap" id="main">
+<h1>Projects</h1>
+<p>These are my main projects, from my master's thesis to today, in the order I did them.</p>
+<ul>
+<li><a href="#rtos">A real-time operating system scheduler</a></li>
+<li><a href="#fridge">A smart medical fridge in DR Congo</a></li>
+<li><a href="#iot">Changing IoT systems while they run</a></li>
+<li><a href="#jamming">Selective jamming of LoRaWAN</a></li>
+<li><a href="#trinity">Trinity: a decentralised publish-subscribe system</a></li>
+<li><a href="#motive">MOTIVE: payments between vehicles</a></li>
+<li><a href="#covid">COVID-19 risk estimation for Los Angeles</a></li>
+<li><a href="#hyperlinks">Hijackable hyperlinks</a></li>
+<li><a href="#dysec">DySec: finding software supply chain attacks</a></li>
+<li><a href="#static">Static analysis to find malware in PyPI</a></li>
+<li><a href="#genai">Generative AI for cyber risk assessment</a></li>
+</ul>
+<h2 id="rtos">A real-time operating system scheduler</h2>
+<p class="role">Eindhoven University of Technology (TU/e), the Netherlands. Master's thesis.</p>
+<p>Real-time systems must finish their tasks before set deadlines. I added enhanced slot-shifting, a scheduling method, to the &micro;C/OS-II real-time operating system. The aim was to use more of the processor's time while still meeting deadlines.</p>
+<ul>
+<li>Thesis: Integrating enhanced slot-shifting in &micro;C/OS-II RTOS</li>
+</ul>
+<h2 id="fridge">A smart medical fridge in DR Congo</h2>
+<p class="role">KU Leuven, Belgium, with VersaSense. 2016 to 2017.</p>
+<p>Hospitals in Kikwit, DR Congo, need to keep blood and vaccines at the right temperature. We built and deployed a fridge that is monitored over LoRa, a long-range, low-power wireless network. We also used it for research experiments.</p>
+<ul>
+<li>Second prize (out of more than 200 entries), LoRa Alliance Global IoT Challenge, 2017</li>
+<li>Best Paper Award, AFRICATEK 2017: Developing the IoT to support the health sector: a case study from Kikwit, DR Congo</li>
+<li>Certificate of Appreciation, IEEE Communications Society, 2016</li>
+<li>Paper: <a href="https://doi.org/10.1109/COMSNETS.2017.7945359">&micro;PnP-WAN: Experiences with LoRa and its deployment in DR Congo</a> (COMSNETS 2017)</li>
+</ul>
+<h2 id="iot">Changing IoT systems while they run</h2>
+<p class="role">KU Leuven, Belgium. PhD research, 2012 to 2017.</p>
+<p>IoT devices have little memory, energy and network capacity. I built ways to change the software and network settings of these devices while they run. This helps large IoT deployments save energy and stay reliable when conditions change.</p>
+<ul>
+<li>Best Paper Award, ACM SIGSOFT CBSE 2016: Building dynamic and dependable component-based IoT applications with Dawn</li>
+<li>Paper: Measuring and modeling the energy cost of reconfiguration in sensor networks (IEEE Sensors Journal, 2015)</li>
+<li>Paper: DeltaIoT: a self-adaptive Internet of Things exemplar (SEAMS 2017)</li>
+<li>PhD thesis: Cross-layer optimization of dynamic IoT systems</li>
+</ul>
+<h2 id="jamming">Selective jamming of LoRaWAN</h2>
+<p class="role">KU Leuven, Belgium. 2017.</p>
+<p>LoRaWAN is a wireless network used by many IoT devices. We showed that an attacker with low-cost hardware can block chosen LoRaWAN messages and let others through. This was one of the first real-world demonstrations of this attack.</p>
+<ul>
+<li>Best Paper Award, MobiQuitous 2017: Selective jamming of LoRaWAN using commodity hardware</li>
+<li>Paper: Exploring the security vulnerabilities of LoRa (IEEE CYBCONF 2017)</li>
+</ul>
+<h2 id="trinity">Trinity: a decentralised publish-subscribe system</h2>
+<p class="role">University of Southern California, USA, with the Los Angeles County and San Diego Sheriff's Departments. 2019.</p>
+<p>Trinity lets organisations share data when they do not fully trust each other. It keeps a tamper-proof record of shared data on a blockchain. With the two sheriff's departments, we used it to build a data-sharing application to help prevent racial profiling.</p>
+<ul>
+<li>Paper: <a href="https://eprints.qut.edu.au/209247">Trinity: a Byzantine fault-tolerant distributed publish-subscribe system with immutable blockchain-based persistence</a> (IEEE ICBC 2019)</li>
+<li>Later work: an iMOVE CRC PhD scholarship ($120,000) to use Trinity in Australian freight supply chains (QUT, 2021)</li>
+</ul>
+<h2 id="motive">MOTIVE: payments between vehicles</h2>
+<p class="role">University of Southern California, USA. 2019.</p>
+<p>MOTIVE lets vehicles make very small payments to each other for services.</p>
+<ul>
+<li>Video paper: Micropayments for trusted vehicular services using MOTIVE (ACM MobiSys 2019)</li>
+</ul>
+<h2 id="covid">COVID-19 risk estimation for Los Angeles</h2>
+<p class="role">University of Southern California, USA, with the Mayor's Office, City of Los Angeles. 2020.</p>
+<p>We built and maintained an open COVID-19 case dataset for Los Angeles County. We also built a risk model that uses colours to show how fast the virus is spreading. The City of Los Angeles used the model to inform the community.</p>
+<ul>
+<li>First prize (out of more than 400 participants), GRMDS Challenge, 2020</li>
+<li>News: <a href="https://www.latimes.com/california/story/2020-07-02/la-unveils-color-coded-system-to-assess-coronavirus-risk">LA Times article</a> on the city's colour-coded risk system</li>
+<li>Paper: COVID-19 risk estimation using a time-varying SIR model (ACM SIGSPATIAL COVID-19 Workshop, 2020)</li>
+</ul>
+<h2 id="hyperlinks">Hijackable hyperlinks</h2>
+<p class="role">Queensland University of Technology (QUT), with CSIRO's Data61. 2024.</p>
+<p>Web developers sometimes make mistakes when they write links. A link can then point to a domain that nobody owns. An attacker can register that domain and use it for credential theft, malware or spoofing. We found more than 570,000 such dot-com domains.</p>
+<ul>
+<li>Paper: <a href="https://eprints.qut.edu.au/245862/">Hyperlink Hijacking: exploiting erroneous URL links to phantom domains</a> (ACM Web Conference 2024)</li>
+<li>IBM published an article about this work</li>
+</ul>
+<h2 id="dysec">DySec: finding software supply chain attacks</h2>
+<p class="role">Queensland University of Technology (QUT). 2023 to now.</p>
+<p>Attackers upload malicious packages to open-source registries such as PyPI. DySec installs each package in an isolated environment and records its behaviour with eBPF. Machine learning then finds the malicious packages. We reported malicious packages to PyPI, and PyPI removed them.</p>
+<ul>
+<li>Paper: <a href="https://eprints.qut.edu.au/262864">DySec</a> (IEEE Transactions on Information Forensics and Security, 2026)</li>
+<li>Dataset: <a href="https://arxiv.org/abs/2505.13804">QUT-DV25</a>, with 14,271 Python packages, of which 7,127 are malicious (NeurIPS 2025)</li>
+<li>Paper: <a href="https://arxiv.org/abs/2604.26219">eDySec</a>, an explainable version that uses fewer features (arXiv, 2026)</li>
+<li><a href="research.html#disclosures">Malicious packages reported to PyPI</a></li>
+</ul>
+<h2 id="static">Static analysis to find malware in PyPI</h2>
+<p class="role">Queensland University of Technology (QUT), with Flame Tree Cyber. Ongoing.</p>
+<p>We are building a system that checks PyPI packages for malware without running them.</p>
+
+<h2 id="genai">Generative AI for cyber risk assessment</h2>
+<p class="role">Queensland University of Technology (QUT), with Flame Tree Cyber. Ongoing.</p>
+<p>We test how well large language models (LLMs) can assess and explain cyber risks. We also look at their limits, their risks, and how they can be misused in governance, risk and compliance (GRC) work.</p>
+<ul>
+<li>Talk: Rolling the risk with generative AI for GRC (BSides Brisbane, July 2025)</li>
+</ul>
+</main>
+<footer><div class="wrap">This is a personal website, not an official QUT page. Last updated: December 2026.</div></footer>
+<script src="site.js"></script>
+</body>
+</html>
