@@ -1,3 +1,8 @@
+// Turn the written email address into a link. The address is not written in full in the HTML, to reduce spam.
+document.querySelectorAll('.em').forEach(function(el){
+  var a=document.createElement('a'),m='g.ramachandran'+'@'+'qut.edu.au';
+  a.href='mailto:'+m; a.textContent=m; el.replaceWith(a);
+});
 // Search and topic filter on the publications page.
 (function(){
   var q=document.getElementById('q'),t=document.getElementById('topic'),c=document.getElementById('count');

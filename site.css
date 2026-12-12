@@ -39,3 +39,9 @@ input,select{font:inherit;width:100%;min-height:2.75rem;padding:.4rem .6rem;bord
 footer{border-top:1px solid #d5d9dd;color:#4b5359;padding-block:1.2rem 2rem;font-size:1rem}
 [hidden]{display:none!important}
 @media print{nav,.find,.skip,footer{display:none}}
+.tbl{overflow-x:auto;margin:.6rem 0 1.2rem}
+table{border-collapse:collapse;width:100%;font-size:1rem}
+th,td{text-align:left;vertical-align:top;padding:.45rem .7rem .45rem 0;border-bottom:1px solid #d5d9dd}
+th{font-weight:700}
+td:first-child{white-space:nowrap}
+.tag{color:#4b5359;white-space:nowrap}

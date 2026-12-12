@@ -24,6 +24,27 @@
 <li><a href="https://eprints.qut.edu.au/248577">Paper on package metadata</a> (ACM Web Conference, 2024)</li>
 <li><a href="https://eprints.qut.edu.au/243145">FUSE paper</a> (ICSOC, 2023)</li>
 </ul>
+<h2>Datasets and tools</h2>
+<div class="tbl"><table>
+<thead><tr><th>Name</th><th>What it is</th><th>Paper</th><th>Link</th></tr></thead>
+<tbody>
+<tr><td>QUT-DV25</td><td>Behaviour data from 14,271 Python packages, of which 7,127 are malicious</td><td><a href="https://arxiv.org/abs/2505.13804">NeurIPS 2025</a></td><td><a href="https://doi.org/10.7910/DVN/LBMXJY">Data</a>, <a href="https://github.com/tanzirmehedi/QUT-DV25">code</a></td></tr>
+<tr><td>DySec</td><td>Detects malicious PyPI packages from their behaviour during installation</td><td><a href="https://eprints.qut.edu.au/262864">IEEE TIFS 2026</a></td><td>See paper</td></tr>
+<tr><td>eDySec</td><td>A version of DySec that uses fewer features and explains its results</td><td><a href="https://arxiv.org/abs/2604.26219">arXiv 2026</a></td><td>See paper</td></tr>
+<tr><td>FUSE</td><td>Watches running software with eBPF to find and limit faults</td><td><a href="https://eprints.qut.edu.au/243145">ICSOC 2023</a></td><td>See paper</td></tr>
+</tbody></table></div>
+<h2 id="disclosures">Malicious packages reported to PyPI</h2>
+<p>We found these packages in the QUT-DV25 study. We reported them to PyPI, and PyPI removed them.</p>
+<!-- TO ADD A PACKAGE: copy one tr line. Add the date and what the code did when you have them.
+     Do not link to the package. Link to a public record (for example an OSV "MAL-" entry) if one exists. -->
+<div class="tbl"><table>
+<thead><tr><th>Package</th><th>Registry</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td>vermillion</td><td>PyPI</td><td>Removed by PyPI</td></tr>
+<tr><td>eth-abcde</td><td>PyPI</td><td>Removed by PyPI</td></tr>
+<tr><td>Pytonlib</td><td>PyPI</td><td>Removed by PyPI</td></tr>
+<tr><td>infoind</td><td>PyPI</td><td>Removed by PyPI</td></tr>
+</tbody></table></div>
 <h2>Web security</h2>
 <p>Web pages sometimes contain links with typing mistakes. We found links to more than 570,000 dot-com domains that were not registered. An attacker could register these domains and receive the visitors. IBM published an article about this work.</p>
 <ul>
@@ -61,5 +82,6 @@
 </ul>
 </main>
 <footer><div class="wrap">This is a personal website, not an official QUT page. Last updated: December 2026.</div></footer>
+<script src="site.js"></script>
 </body>
 </html>
