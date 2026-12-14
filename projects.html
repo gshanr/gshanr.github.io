@@ -17,7 +17,7 @@
 <h1>Projects</h1>
 <p>These are my main projects, from my master's thesis to today, in the order I did them.</p>
 <ul>
-<li><a href="#rtos">A real-time operating system scheduler</a></li>
+<li><a href="#rtos">Enhanced slot-shifting scheduling in the &micro;C/OS-II real-time operating system</a></li>
 <li><a href="#fridge">A smart medical fridge in DR Congo</a></li>
 <li><a href="#iot">Changing IoT systems while they run</a></li>
 <li><a href="#jamming">Selective jamming of LoRaWAN</a></li>
@@ -29,17 +29,17 @@
 <li><a href="#static">Static analysis to find malware in PyPI</a></li>
 <li><a href="#genai">Generative AI for cyber risk assessment</a></li>
 </ul>
-<h2 id="rtos">A real-time operating system scheduler</h2>
-<p class="role">Eindhoven University of Technology (TU/e), the Netherlands. Master's thesis.</p>
-<p>Real-time systems must finish their tasks before set deadlines. I added enhanced slot-shifting, a scheduling method, to the &micro;C/OS-II real-time operating system. The aim was to use more of the processor's time while still meeting deadlines.</p>
+<h2 id="rtos">Enhanced slot-shifting scheduling in the &micro;C/OS-II real-time operating system</h2>
+<p class="role">M&auml;lardalen University, Sweden, with the System Architecture and Networking group, Eindhoven University of Technology (TU/e), the Netherlands. Master's thesis, 2011.</p>
+<p>Embedded systems often run two kinds of tasks. Some run at fixed times, and others arrive at times nobody can predict. Slot-shifting guarantees the fixed tasks in advance, and gives unused processor time to tasks that arrive while the system runs. This lets the system use more of its processor time. &micro;C/OS-II, a commercial real-time operating system, only supported fixed-priority scheduling. I added an earliest-deadline-first (EDF) scheduler, tracking of spare processor time, monitoring of worst-case execution time, and reuse of unused time. I tested it on an OpenRISC 1000 simulator.</p>
 <ul>
-<li>Thesis: Integrating enhanced slot-shifting in &micro;C/OS-II RTOS</li>
+<li>Thesis: <a href="https://scispace.com/pdf/integrating-enhanced-slot-shifting-in-c-os-ii-3f8omoh3d4.pdf">Integrating enhanced slot-shifting in &micro;C/OS-II</a> (2011)</li>
 </ul>
 <h2 id="fridge">A smart medical fridge in DR Congo</h2>
 <p class="role">KU Leuven, Belgium, with VersaSense. 2016 to 2017.</p>
 <p>Hospitals in Kikwit, DR Congo, need to keep blood and vaccines at the right temperature. We built and deployed a fridge that is monitored over LoRa, a long-range, low-power wireless network. We also used it for research experiments.</p>
 <ul>
-<li>Second prize (out of more than 200 entries), LoRa Alliance Global IoT Challenge, 2017</li>
+<li>Second prize (out of more than 200 entries), LoRa Alliance Global IoT Challenge, 2017 (<a href="https://finance.yahoo.com/news/lora-alliance-tm-announces-winner-120000529.html">LoRa Alliance announcement</a>)</li>
 <li>Best Paper Award, AFRICATEK 2017: Developing the IoT to support the health sector: a case study from Kikwit, DR Congo</li>
 <li>Certificate of Appreciation, IEEE Communications Society, 2016</li>
 <li>Paper: <a href="https://doi.org/10.1109/COMSNETS.2017.7945359">&micro;PnP-WAN: Experiences with LoRa and its deployment in DR Congo</a> (COMSNETS 2017)</li>
@@ -69,9 +69,12 @@
 </ul>
 <h2 id="motive">MOTIVE: payments between vehicles</h2>
 <p class="role">University of Southern California, USA. 2019.</p>
-<p>MOTIVE lets vehicles make very small payments to each other for services.</p>
+<p>Connected cars will need data and computing from other cars and from roadside units. MOTIVE lets a vehicle pay small amounts to nearby vehicles or roadside units for data, computing and other services. It uses a blockchain and smart contracts, so vehicles can trust each other and work without a central operator.</p>
 <ul>
-<li>Video paper: Micropayments for trusted vehicular services using MOTIVE (ACM MobiSys 2019)</li>
+<li>Videos: <a href="https://www.youtube.com/watch?v=qBkDRzxOUrA">MOTIVE video 1</a> and <a href="https://www.youtube.com/watch?v=uSzivWFawls">MOTIVE video 2</a></li>
+<li>Paper: <a href="https://arxiv.org/abs/1904.01630">MOTIVE: micropayments for trusted vehicular services</a> (arXiv, 2019)</li>
+<li>Video paper: <a href="https://doi.org/10.1145/3307334.3328592">Micropayments for trusted vehicular services using MOTIVE</a> (ACM MobiSys 2019)</li>
+<li>Code: <a href="https://github.com/ANRGUSC/MOTIVE">MOTIVE on GitHub</a></li>
 </ul>
 <h2 id="covid">COVID-19 risk estimation for Los Angeles</h2>
 <p class="role">University of Southern California, USA, with the Mayor's Office, City of Los Angeles. 2020.</p>
@@ -86,7 +89,7 @@
 <p>Web developers sometimes make mistakes when they write links. A link can then point to a domain that nobody owns. An attacker can register that domain and use it for credential theft, malware or spoofing. We found more than 570,000 such dot-com domains.</p>
 <ul>
 <li>Paper: <a href="https://eprints.qut.edu.au/245862/">Hyperlink Hijacking: exploiting erroneous URL links to phantom domains</a> (ACM Web Conference 2024)</li>
-<li>IBM published an article about this work</li>
+<li>News: <a href="https://www.ibm.com/think/insights/phantom-domains-create-hijackable-hyperlinks">IBM article on this work</a></li>
 </ul>
 <h2 id="dysec">DySec: finding software supply chain attacks</h2>
 <p class="role">Queensland University of Technology (QUT). 2023 to now.</p>
