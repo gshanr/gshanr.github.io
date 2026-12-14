@@ -33,7 +33,11 @@
 <tr><td>eDySec</td><td>A version of DySec that uses fewer features and explains its results</td><td><a href="https://arxiv.org/abs/2604.26219">arXiv 2026</a></td><td>See paper</td></tr>
 <tr><td>FUSE</td><td>Watches running software with eBPF to find and limit faults</td><td><a href="https://eprints.qut.edu.au/243145">ICSOC 2023</a></td><td>See paper</td></tr>
 </tbody></table></div>
+<p>The code for these tools is in repositories run by my students. Each paper links to its code.</p>
 <h2 id="disclosures">Malicious packages reported to PyPI</h2>
+<h3>Static analysis with Flame Tree Cyber</h3>
+<p>We built a static analysis system with Flame Tree Cyber. Between 25 November and 14 December 2026, it scanned more than one million PyPI packages. PyPI removed 59 malicious packages that it found, and more removals are under way.</p>
+<h3>QUT-DV25 study</h3>
 <p>We found these packages in the QUT-DV25 study. We reported them to PyPI, and PyPI removed them.</p>
 <!-- TO ADD A PACKAGE: copy one tr line. Add the date and what the code did when you have them.
      Do not link to the package. Link to a public record (for example an OSV "MAL-" entry) if one exists. -->
@@ -45,14 +49,22 @@
 <tr><td>Pytonlib</td><td>PyPI</td><td>Removed by PyPI</td></tr>
 <tr><td>infoind</td><td>PyPI</td><td>Removed by PyPI</td></tr>
 </tbody></table></div>
+<h2 id="detection">Detection and response</h2>
+<p>Our eBPF tools watch Linux systems while they run. We designed them for cloud environments, such as microservices.</p>
+<ul>
+<li>FUSE monitors microservices while they run, to find faults and unusual behaviour. We later used it to detect malicious packages. <a href="https://eprints.qut.edu.au/243145">FUSE paper</a> (ICSOC, 2023)</li>
+<li>We compare how Wazuh and Elastic correlate events over time in detection rules.</li>
+<li>We test how well Claude and other LLMs can triage security alerts in a security operations centre (SOC).</li>
+</ul>
 <h2>Web security</h2>
-<p>Web pages sometimes contain links with typing mistakes. We found links to more than 570,000 dot-com domains that were not registered. An attacker could register these domains and receive the visitors. IBM published an article about this work.</p>
+<p>Web pages sometimes contain links with typing mistakes. We found links to more than 570,000 dot-com domains that were not registered. An attacker could register these domains and receive the visitors. IBM published <a href="https://www.ibm.com/think/insights/phantom-domains-create-hijackable-hyperlinks">an article about this work</a>.</p>
 <ul>
 <li><a href="https://eprints.qut.edu.au/245862/">Hyperlink Hijacking paper</a> (ACM Web Conference, 2024)</li>
 </ul>
 <h2 id="ai">AI and security</h2>
 <p>I study how large language models (LLMs) can help security teams, and where they make mistakes.</p>
 <ul>
+<li>We used Claude to design and develop our static analysis detector for malicious PyPI packages. <a href="#disclosures">See the results</a>.</li>
 <li>With Flame Tree Cyber, we test how well LLMs assess and explain cyber risks.</li>
 <li>My research students study LLM-assisted triage of security alerts, and how much developers trust code written by LLMs.</li>
 <li>We study the security risks of AI coding agents and the skills they use.</li>
