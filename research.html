@@ -36,7 +36,39 @@
 <p>The code for these tools is in repositories run by my students. Each paper links to its code.</p>
 <h2 id="disclosures">Malicious packages reported to PyPI</h2>
 <h3>Static analysis with Flame Tree Cyber</h3>
-<p>We built a static analysis system with Flame Tree Cyber. Between 25 November and 14 December 2026, it scanned more than one million PyPI packages. PyPI removed 59 malicious packages that it found, and more removals are under way.</p>
+<p>We built a static analysis system with Flame Tree Cyber. Between 25 November and 14 December 2026, it scanned more than one million PyPI packages. PyPI removed 28 malicious packages (53 versions) that it found, and more removals are under way. We checked that all of these packages are no longer on PyPI. PyPI did not treat four other packages we reported as malware.</p>
+<div class="tbl"><table>
+<thead><tr><th>Package</th><th>Versions</th><th>What the code did (from our report)</th><th>Reported</th></tr></thead>
+<tbody>
+<tr><td>bdrs</td><td>1</td><td>A backdoor that runs commands sent through a Telegram bot</td><td>26&nbsp;Nov&nbsp;2026</td></tr>
+<tr><td>christestpackage</td><td>14</td><td>Sends the IP address, user name and host name out through DNS lookups at install</td><td>10&nbsp;Dec&nbsp;2026</td></tr>
+<tr><td>EC521-malice-package1</td><td>1</td><td>Contains many operations that malware uses</td><td>26&nbsp;Nov&nbsp;2026</td></tr>
+<tr><td>fabdeploycheck</td><td>1</td><td>Not recorded</td><td>24&nbsp;Nov&nbsp;2026</td></tr>
+<tr><td>fabtoolkit</td><td>1</td><td>Opens a reverse shell, runs commands and uploads files</td><td>24&nbsp;Nov&nbsp;2026</td></tr>
+<tr><td>hackpy</td><td>1</td><td>Windows attack toolkit: crashes the system, captures the webcam, screen and microphone, and stays on the computer</td><td>30&nbsp;Nov&nbsp;2026</td></tr>
+<tr><td>hyphon-ihak223</td><td>1</td><td>Changes startup settings so that it stays on the computer</td><td>26&nbsp;Nov&nbsp;2026</td></tr>
+<tr><td>image-tpu</td><td>1</td><td>Emails the user's downloaded images to an outside Gmail account</td><td>10&nbsp;Dec&nbsp;2026</td></tr>
+<tr><td>improve-prompt</td><td>1</td><td>Deletes all files and folders in the current folder</td><td>26&nbsp;Nov&nbsp;2026</td></tr>
+<tr><td>Inter-IUT-3-Blackdoor</td><td>1</td><td>Heavily hidden code that runs a second payload</td><td>11&nbsp;Dec&nbsp;2026</td></tr>
+<tr><td>legrandom</td><td>3</td><td>Uploads Minecraft account files to a remote server</td><td>10&nbsp;Dec&nbsp;2026</td></tr>
+<tr><td>mmcd</td><td>2</td><td>Uses up memory and tries to crash Windows</td><td>11&nbsp;Dec&nbsp;2026</td></tr>
+<tr><td>MonsterBot</td><td>1</td><td>Steals saved Wi-Fi passwords and sends them to a remote server</td><td>30&nbsp;Nov&nbsp;2026</td></tr>
+<tr><td>MRCL2Suhail</td><td>1</td><td>Not recorded</td><td>24&nbsp;Nov&nbsp;2026</td></tr>
+<tr><td>network-mallware</td><td>1</td><td>Not recorded</td><td>30&nbsp;Nov&nbsp;2026</td></tr>
+<tr><td>nexus-FAB</td><td>1</td><td>Sends system information to an outside server</td><td>24&nbsp;Nov&nbsp;2026</td></tr>
+<tr><td>pracscode</td><td>1</td><td>Downloads a remote file at install and collects system information</td><td>26&nbsp;Nov&nbsp;2026</td></tr>
+<tr><td>pracscode2</td><td>1</td><td>Downloads a remote file at install and collects system information</td><td>26&nbsp;Nov&nbsp;2026</td></tr>
+<tr><td>Py2Malware</td><td>7</td><td>Contains code to stop a critical Windows process (LSASS)</td><td>10&nbsp;Dec&nbsp;2026</td></tr>
+<tr><td>pyKamibot</td><td>1</td><td>Windows attack toolkit: crashes the system, captures the webcam, screen and microphone, and stays on the computer</td><td>30&nbsp;Nov&nbsp;2026</td></tr>
+<tr><td>rdsutilspack</td><td>1</td><td>Sends identifying system information to an outside server</td><td>10&nbsp;Dec&nbsp;2026</td></tr>
+<tr><td>scraper-engine-v2</td><td>1</td><td>Downloads and runs an executable file</td><td>10&nbsp;Dec&nbsp;2026</td></tr>
+<tr><td>Solidity-test</td><td>1</td><td>A targeted loader posing as a programming test. It runs two hidden Windows programs</td><td>26&nbsp;Nov&nbsp;2026</td></tr>
+<tr><td>StatKitLite</td><td>1</td><td>Sends the user name and host name out through a DNS lookup</td><td>24&nbsp;Nov&nbsp;2026</td></tr>
+<tr><td>StealerDiscord</td><td>1</td><td>Steals data from web browsers, Discord and Roblox</td><td>26&nbsp;Nov&nbsp;2026</td></tr>
+<tr><td>testallsexrep</td><td>4</td><td>Contacts a remote server at install (dependency-confusion probe)</td><td>10&nbsp;Dec&nbsp;2026</td></tr>
+<tr><td>tkcrypteo</td><td>1</td><td>Hidden loader that downloads, decrypts and runs remote code</td><td>30&nbsp;Nov&nbsp;2026</td></tr>
+<tr><td>whatalovelyday</td><td>1</td><td>Hidden loader that receives and runs remote code</td><td>10&nbsp;Dec&nbsp;2026</td></tr>
+</tbody></table></div>
 <h3>QUT-DV25 study</h3>
 <p>We found these packages in the QUT-DV25 study. We reported them to PyPI, and PyPI removed them.</p>
 <!-- TO ADD A PACKAGE: copy one tr line. Add the date and what the code did when you have them.
@@ -64,8 +96,8 @@
 <h2 id="ai">AI and security</h2>
 <p>I study how large language models (LLMs) can help security teams, and where they make mistakes.</p>
 <ul>
-<li>We used Claude to design and develop our static analysis detector for malicious PyPI packages. <a href="#disclosures">See the results</a>.</li>
-<li>With Flame Tree Cyber, we test how well LLMs assess and explain cyber risks.</li>
+<li>We used AI and LLMs to help build our static analysis system for malicious PyPI packages. The core detector is not an AI model. <a href="#disclosures">See the results</a>.</li>
+<li>With Flame Tree Cyber, we surveyed more than 100 cyber security practitioners in Australia. We asked which frameworks they use for cyber risk assessment, and how they use AI in this work. We will present the results at cyber security conferences in 2027.</li>
 <li>My research students study LLM-assisted triage of security alerts, and how much developers trust code written by LLMs.</li>
 <li>We study the security risks of AI coding agents and the skills they use.</li>
 </ul>
@@ -92,7 +124,6 @@
 <li data-topic="b"><span class="tag">[CSUR'24]</span> <a href="https://eprints.qut.edu.au/246110">Blockchain Data Storage Optimisations: A Comprehensive Survey</a>. Heo, <strong>Ramachandran</strong>, Dorri and Jurdak. ACM Computing Surveys, 2024.</li>
 <li data-topic="b"><span class="tag">[MobiSys'19]</span> <a href="https://scholar.google.com/scholar?q=%22Micropayments%20for%20Trusted%20Vehicular%20Services%20using%20MOTIVE%22">Micropayments for Trusted Vehicular Services using MOTIVE</a>. <strong>Ramachandran</strong> et al. ACM MobiSys (video), 2019.</li>
 </ul>
-<p>Code: <a href="https://github.com/ANRGUSC/MOTIVE">MOTIVE on GitHub</a>. <a href="publications.html">Full publication list</a>.</p>
 <h2>Grants</h2>
 <ul>
 <li>Smart Intersection Control for Enhanced Road Safety of Vulnerable Pedestrians. Australian Government, National Road Safety Action Grants Program. $443,981.</li>
