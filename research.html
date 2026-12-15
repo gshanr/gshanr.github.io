@@ -36,9 +36,10 @@
 <p>The code for these tools is in repositories run by my students. Each paper links to its code.</p>
 <h2 id="disclosures">Malicious packages reported to PyPI</h2>
 <h3>Static analysis with Flame Tree Cyber</h3>
-<p>We built a static analysis system with Flame Tree Cyber. Between 25 November and 14 December 2026, it scanned more than one million PyPI packages. PyPI removed 28 malicious packages (53 versions) that it found, and more removals are under way. We checked that all of these packages are no longer on PyPI. PyPI did not treat four other packages we reported as malware.</p>
+<p>We built a static analysis system with Flame Tree Cyber. Between 25 November and 14 December 2026, it scanned more than one million PyPI packages. The system flags the latest version of a package. Our team then checked older versions by hand. We also reported some packages that PyPI search results already named as malware.</p>
+<p>In total, we reported 59 package versions to PyPI. PyPI removed 53 of them, from 28 packages, and more removals are under way. PyPI did not treat the other 6 versions, from 4 packages, as malware. We checked that all 28 packages are no longer on PyPI.</p>
 <div class="tbl"><table>
-<thead><tr><th>Package</th><th>Versions</th><th>What the code did (from our report)</th><th>Reported</th></tr></thead>
+<thead><tr><th>Package</th><th>Versions removed</th><th>What the code did (from our report)</th><th>Reported</th></tr></thead>
 <tbody>
 <tr><td>bdrs</td><td>1</td><td>A backdoor that runs commands sent through a Telegram bot</td><td>26&nbsp;Nov&nbsp;2026</td></tr>
 <tr><td>christestpackage</td><td>14</td><td>Sends the IP address, user name and host name out through DNS lookups at install</td><td>10&nbsp;Dec&nbsp;2026</td></tr>
