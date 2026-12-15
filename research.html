@@ -70,16 +70,15 @@
 <tr><td>whatalovelyday</td><td>1</td><td>Hidden loader that receives and runs remote code</td><td>10&nbsp;Dec&nbsp;2026</td></tr>
 </tbody></table></div>
 <h3>QUT-DV25 study</h3>
-<p>We found these packages in the QUT-DV25 study. We reported them to PyPI, and PyPI removed them.</p>
-<!-- TO ADD A PACKAGE: copy one tr line. Add the date and what the code did when you have them.
-     Do not link to the package. Link to a public record (for example an OSV "MAL-" entry) if one exists. -->
+<p>We found these packages in the QUT-DV25 study. Before our study, they were labelled as safe, and each had thousands of downloads. We reported them to PyPI, and PyPI removed them. The <a href="https://arxiv.org/abs/2505.13804">QUT-DV25 paper</a> gives the details.</p>
+<!-- TO ADD A PACKAGE: copy one tr line. Do not link to the package. -->
 <div class="tbl"><table>
-<thead><tr><th>Package</th><th>Registry</th><th>Result</th></tr></thead>
+<thead><tr><th>Package</th><th>Version</th><th>What the code did</th><th>Result</th></tr></thead>
 <tbody>
-<tr><td>vermillion</td><td>PyPI</td><td>Removed by PyPI</td></tr>
-<tr><td>eth-abcde</td><td>PyPI</td><td>Removed by PyPI</td></tr>
-<tr><td>Pytonlib</td><td>PyPI</td><td>Removed by PyPI</td></tr>
-<tr><td>infoind</td><td>PyPI</td><td>Removed by PyPI</td></tr>
+<tr><td>vermillion</td><td>0.5</td><td>Sent data to a server controlled by the attacker</td><td>Removed by PyPI</td></tr>
+<tr><td>eth-abcde</td><td>0.2.3</td><td>Gave attackers remote access and stole login details</td><td>Removed by PyPI</td></tr>
+<tr><td>Pytonlib</td><td>0.0.0</td><td>Scanned the network for other computers and open ports</td><td>Removed by PyPI</td></tr>
+<tr><td>infoind</td><td>3897</td><td>Collected data in secret and gave attackers remote access</td><td>Removed by PyPI</td></tr>
 </tbody></table></div>
 <h2 id="detection">Detection and response</h2>
 <p>Our eBPF tools watch Linux systems while they run. We designed them for cloud environments, such as microservices.</p>
