@@ -19,36 +19,36 @@
 <ul>
 <li><a href="#genai">Generative AI for cyber risk assessment</a></li>
 <li><a href="#static">Static analysis to find malware in PyPI</a></li>
-<li><a href="#dysec">DySec: finding software supply chain attacks</a></li>
+<li><a href="#dysec">DySec: detecting software supply chain attacks</a></li>
 <li><a href="#hyperlinks">Hijackable hyperlinks</a></li>
 <li><a href="#covid">COVID-19 risk estimation for Los Angeles</a></li>
 <li><a href="#motive">MOTIVE: payments between vehicles</a></li>
 <li><a href="#trinity">Trinity: a decentralised publish-subscribe system</a></li>
 <li><a href="#jamming">Selective jamming of LoRaWAN</a></li>
-<li><a href="#iot">Changing IoT systems while they run</a></li>
+<li><a href="#iot">Updating IoT systems while they run</a></li>
 <li><a href="#fridge">A smart medical fridge in DR Congo</a></li>
-<li><a href="#rtos">Enhanced slot-shifting scheduling in the &micro;C/OS-II real-time operating system</a></li>
+<li><a href="#rtos">Improving task scheduling in embedded systems</a></li>
 </ul>
 <h2 id="genai">Generative AI for cyber risk assessment</h2>
 <p class="role">Queensland University of Technology (QUT), with Flame Tree Cyber. Ongoing.</p>
-<p>We surveyed more than 100 cyber security practitioners in Australia. We asked which frameworks they use for cyber risk assessment, and how they use AI and large language models (LLMs) in this work. We will present the results at cyber security conferences in 2027.</p>
+<p>We surveyed more than 100 Australian cyber security practitioners to learn which frameworks they use for cyber risk assessment, and how they use AI and large language models (LLMs) in this work. We will present the results at cyber security conferences in 2027.</p>
 <ul>
-<li>Talk: Rolling the risk with generative AI for GRC (BSides Brisbane, July 2025)</li>
+<li>Talk: Rolling the risk with generative AI for governance, risk and compliance (GRC) (BSides Brisbane, July 2025)</li>
 </ul>
 <h2 id="static">Static analysis to find malware in PyPI</h2>
 <p class="role">Queensland University of Technology (QUT), with Flame Tree Cyber. Ongoing.</p>
-<p>We built a system that checks PyPI packages for malware without running them. Between 25 November and 14 December 2026, it scanned more than one million PyPI packages. With manual checks, our team reported 59 package versions to PyPI. PyPI removed 53 of them, from 28 packages, and more removals are under way.</p>
+<p>We built a system that checks packages on the Python Package Index (PyPI) for malware without running them. Between late November and 14 December 2026, it scanned more than one million packages. One package can have several versions. After manual checks, we reported 59 versions to PyPI. PyPI removed 53 of them, which belonged to 28 packages.</p>
 <ul>
-<li><a href="research.html#disclosures">Malicious packages reported to PyPI</a></li>
+<li>Results: <a href="research.html#disclosures">malicious packages reported to PyPI</a></li>
 </ul>
-<h2 id="dysec">DySec: finding software supply chain attacks</h2>
-<p class="role">Queensland University of Technology (QUT). 2023 to now.</p>
-<p>Attackers upload malicious packages to open-source registries such as PyPI. DySec installs each package in an isolated environment and records its behaviour with eBPF. Machine learning then finds the malicious packages. We reported malicious packages to PyPI, and PyPI removed them.</p>
+<h2 id="dysec">DySec: detecting software supply chain attacks</h2>
+<p class="role">Queensland University of Technology (QUT). 2023 to present.</p>
+<p>Attackers upload malicious packages to open-source registries such as PyPI. DySec installs each package in an isolated environment and records its behaviour, such as system calls, network traffic and access to folders. It does this with extended Berkeley Packet Filter (eBPF), a Linux technology for observing what a system does. A machine learning model then flags packages that are likely to be malicious. We reported malicious packages from this work to PyPI, and PyPI removed them.</p>
 <ul>
 <li>Paper: <a href="https://eprints.qut.edu.au/262864">DySec</a> (IEEE Transactions on Information Forensics and Security, 2026)</li>
 <li>Dataset: <a href="https://arxiv.org/abs/2505.13804">QUT-DV25</a>, with 14,271 Python packages, of which 7,127 are malicious (NeurIPS 2025)</li>
 <li>Paper: <a href="https://arxiv.org/abs/2604.26219">eDySec</a>, an explainable version that uses fewer features (arXiv, 2026)</li>
-<li><a href="research.html#disclosures">Malicious packages reported to PyPI</a></li>
+<li>Results: <a href="research.html#disclosures">malicious packages reported to PyPI</a></li>
 </ul>
 <h2 id="hyperlinks">Hijackable hyperlinks</h2>
 <p class="role">Queensland University of Technology (QUT), with CSIRO's Data61. 2024.</p>
@@ -67,7 +67,7 @@
 </ul>
 <h2 id="motive">MOTIVE: payments between vehicles</h2>
 <p class="role">University of Southern California, USA. 2019.</p>
-<p>Connected cars will need data and computing from other cars and from roadside units. MOTIVE lets a vehicle pay small amounts to nearby vehicles or roadside units for data, computing and other services. It uses a blockchain and smart contracts, so vehicles can trust each other and work without a central operator.</p>
+<p>Connected cars will need data and computing from other cars and from roadside units. For example, a car could buy live traffic data from a car ahead of it. MOTIVE lets vehicles make these small payments for data, computing and other services. It uses a blockchain and smart contracts, so no central operator is needed.</p>
 <ul>
 <li>Videos: <a href="https://www.youtube.com/watch?v=qBkDRzxOUrA">MOTIVE video 1</a> and <a href="https://www.youtube.com/watch?v=uSzivWFawls">MOTIVE video 2</a></li>
 <li>Paper: <a href="https://arxiv.org/abs/1904.01630">MOTIVE: micropayments for trusted vehicular services</a> (arXiv, 2019)</li>
@@ -76,21 +76,21 @@
 </ul>
 <h2 id="trinity">Trinity: a decentralised publish-subscribe system</h2>
 <p class="role">University of Southern California, USA, with the City of Los Angeles and two sheriff's departments. 2019.</p>
-<p>Trinity lets organisations share data when they do not fully trust each other. It keeps a tamper-proof record of shared data on a blockchain. With the two sheriff's departments, we used it to build a data-sharing application to help prevent racial profiling.</p>
+<p>Trinity lets organisations share data when they do not fully trust each other. It records shared data on a blockchain, so that any later change to a record can be detected. With the two sheriff's departments, we used it to build a data-sharing application to help prevent racial profiling.</p>
 <ul>
 <li>Paper: <a href="https://eprints.qut.edu.au/209247">Trinity: a Byzantine fault-tolerant distributed publish-subscribe system with immutable blockchain-based persistence</a> (IEEE ICBC 2019)</li>
 <li>Later work: an iMOVE CRC PhD scholarship ($120,000) to use Trinity in Australian freight supply chains (QUT, 2021)</li>
 </ul>
 <h2 id="jamming">Selective jamming of LoRaWAN</h2>
 <p class="role">KU Leuven, Belgium. 2017.</p>
-<p>LoRaWAN is a wireless network used by many IoT devices. We showed that an attacker with low-cost hardware can block chosen LoRaWAN messages and let others through. This was one of the first real-world demonstrations of this attack.</p>
+<p>LoRaWAN is a wireless network used by many Internet of Things (IoT) devices. We showed that an attacker with low-cost hardware can block chosen LoRaWAN messages and let others through. This was one of the first real-world demonstrations of this attack.</p>
 <ul>
 <li>Best Paper Award, MobiQuitous 2017: Selective jamming of LoRaWAN using commodity hardware</li>
 <li>Paper: Exploring the security vulnerabilities of LoRa (IEEE CYBCONF 2017)</li>
 </ul>
-<h2 id="iot">Changing IoT systems while they run</h2>
+<h2 id="iot">Updating IoT systems while they run</h2>
 <p class="role">KU Leuven, Belgium. PhD research, 2012 to 2017.</p>
-<p>IoT devices have little memory, energy and network capacity. I built ways to change the software and network settings of these devices while they run. This helps large IoT deployments save energy and stay reliable when conditions change.</p>
+<p>IoT devices have little memory, energy and network capacity. I developed techniques for updating the software and network settings of these devices while they run. This helps large IoT deployments save energy and stay reliable when conditions change.</p>
 <ul>
 <li>Best Paper Award, ACM SIGSOFT CBSE 2016: Building dynamic and dependable component-based IoT applications with Dawn</li>
 <li>Paper: Measuring and modeling the energy cost of reconfiguration in sensor networks (IEEE Sensors Journal, 2015)</li>
@@ -99,21 +99,22 @@
 </ul>
 <h2 id="fridge">A smart medical fridge in DR Congo</h2>
 <p class="role">KU Leuven, Belgium, with VersaSense. 2016 to 2017.</p>
-<p>Hospitals in Kikwit, DR Congo, need to keep blood and vaccines at the right temperature. We built and deployed a fridge that is monitored over LoRa, a long-range, low-power wireless network. We also used it for research experiments.</p>
+<p>Hospitals in Kikwit, DR Congo, need to keep blood and vaccines at the right temperature. We built and deployed a fridge that is monitored over LoRa, a long-range, low-power wireless network.</p>
 <ul>
 <li>Second prize (out of more than 200 entries), LoRa Alliance Global IoT Challenge, 2017 (<a href="https://finance.yahoo.com/news/lora-alliance-tm-announces-winner-120000529.html">LoRa Alliance announcement</a>)</li>
 <li>Best Paper Award, AFRICATEK 2017: Developing the IoT to support the health sector: a case study from Kikwit, DR Congo</li>
 <li>Certificate of Appreciation, IEEE Communications Society, 2016</li>
 <li>Paper: <a href="https://doi.org/10.1109/COMSNETS.2017.7945359">&micro;PnP-WAN: Experiences with LoRa and its deployment in DR Congo</a> (COMSNETS 2017)</li>
 </ul>
-<h2 id="rtos">Enhanced slot-shifting scheduling in the &micro;C/OS-II real-time operating system</h2>
+<h2 id="rtos">Improving task scheduling in embedded systems</h2>
 <p class="role">M&auml;lardalen University, Sweden, with the System Architecture and Networking group, Eindhoven University of Technology (TU/e), the Netherlands. Master's thesis, 2011.</p>
-<p>Embedded systems often run two kinds of tasks. Some run at fixed times, and others arrive at times nobody can predict. Slot-shifting guarantees the fixed tasks in advance, and gives unused processor time to tasks that arrive while the system runs. This lets the system use more of its processor time. &micro;C/OS-II, a commercial real-time operating system, only supported fixed-priority scheduling. I added an earliest-deadline-first (EDF) scheduler, tracking of spare processor time, monitoring of worst-case execution time, and reuse of unused time. I tested it on an OpenRISC 1000 simulator.</p>
+<p>Many embedded systems run tasks at fixed times and must also respond to events that nobody can predict. For example, a system may read a sensor at regular intervals and also handle incoming messages. For my master's thesis, I extended &micro;C/OS-II, a commercial real-time operating system, to use spare processor time for the unexpected tasks while the scheduled tasks still meet their deadlines.</p>
+<p>Technical details: &micro;C/OS-II only supported fixed-priority scheduling. I implemented enhanced slot-shifting, with an earliest-deadline-first (EDF) scheduler, tracking of spare processor time, monitoring of worst-case execution time, and reuse of unused time. I tested it on an OpenRISC 1000 simulator.</p>
 <ul>
 <li>Thesis: <a href="https://scispace.com/pdf/integrating-enhanced-slot-shifting-in-c-os-ii-3f8omoh3d4.pdf">Integrating enhanced slot-shifting in &micro;C/OS-II</a> (2011)</li>
 </ul>
 </main>
-<footer><div class="wrap">This is a personal website, not an official QUT page. This site uses Cloudflare Web Analytics, which does not use cookies. Last updated: December 2026.</div></footer>
+<footer><div class="wrap">This is a personal website, not an official QUT page. This site uses Cloudflare Web Analytics, which does not use cookies. Last updated: January 2027.</div></footer>
 <script src="site.js"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "ed73507656ba43738eea0dab2c0a6bfa"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
