@@ -124,10 +124,10 @@
 </ul>
 </details>
 <h2 id="disclosures">Malicious packages reported to PyPI</h2>
-<p>The Python Package Index (PyPI) is the main public repository of Python software. Across two studies, our reports led PyPI to remove <strong>32 malicious packages</strong>:</p>
+<p>The Python Package Index (PyPI) is the main public repository of Python software. Across two studies, our reports led PyPI to remove <strong>31 malicious packages</strong>, and one malicious version of another package:</p>
 <ul>
 <li>28 packages reported through our static analysis project with Flame Tree Cyber</li>
-<li>4 packages reported through the QUT-DV25 study.</li>
+<li>3 packages, and version 0.0.0 of Pytonlib, reported through the QUT-DV25 study.</li>
 </ul>
 <h3>Static analysis with Flame Tree Cyber</h3>
 <p>We built a system that checks the code of a package without running it. Between 24 November and 14 December 2026, it scanned more than one million PyPI packages. The system checks only the latest version of a package, so our team checked older versions by hand. We also reported some packages that PyPI search results already named as malware.</p>
@@ -169,14 +169,14 @@
 <tr><td>whatalovelyday</td><td>1</td><td>Hidden loader that receives and runs remote code</td><td>10&nbsp;Dec&nbsp;2026</td></tr>
 </tbody></table></div>
 <h3>QUT-DV25 study</h3>
-<p>We found these 4 packages when we analysed the QUT-DV25 dataset. They had been labelled as safe, and each had thousands of downloads. We reported them to PyPI, and PyPI removed them. The <a href="https://arxiv.org/abs/2505.13804">QUT-DV25 paper</a> gives the details.</p>
+<p>We found these 4 packages when we analysed the QUT-DV25 dataset. They had been labelled as safe, and each had thousands of downloads. We reported them to PyPI. PyPI removed three of the packages completely. For Pytonlib, it removed only version 0.0.0, and the other versions are still available. The <a href="https://arxiv.org/abs/2505.13804">QUT-DV25 paper</a> gives the details.</p>
 <!-- TO ADD A PACKAGE: copy one tr line. Do not link to the package. -->
 <div class="tbl"><table>
 <thead><tr><th>Package</th><th>Version</th><th>What the code did</th><th>Result</th></tr></thead>
 <tbody>
 <tr><td>vermillion</td><td>0.5</td><td>Sent data to a server controlled by the attacker</td><td>Removed by PyPI</td></tr>
 <tr><td>eth-abcde</td><td>0.2.3</td><td>Gave attackers remote access and stole login details</td><td>Removed by PyPI</td></tr>
-<tr><td>Pytonlib</td><td>0.0.0</td><td>Scanned the network for other computers and open ports</td><td>Removed by PyPI</td></tr>
+<tr><td>Pytonlib</td><td>0.0.0</td><td>Scanned the network for other computers and open ports</td><td>This version removed by PyPI</td></tr>
 <tr><td>infoind</td><td>3897</td><td>Collected data in secret and gave attackers remote access</td><td>Removed by PyPI</td></tr>
 </tbody></table></div>
 <h2 id="datasets">Datasets and tools</h2>
