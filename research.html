@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Research | Gowri Sankar Ramachandran</title>
-<meta name="description" content="Research topics, datasets, tools, grants and testbeds.">
+<meta name="description" content="Research on software supply chain security, AI and security, detection and response, IoT security and energy efficiency, with datasets, tools, grants and PhD opportunities.">
 <link rel="stylesheet" href="site.css">
 </head>
 <body>
@@ -15,8 +15,33 @@
 </div></header>
 <main class="wrap" id="main">
 <h1>Research</h1>
-<h2>Software supply chain security</h2>
-<p>We run open-source packages in an isolated environment and record their behaviour with eBPF. We then use machine learning to find the malicious ones. This work started with FUSE, a tool I developed to monitor software while it runs.</p>
+<p>I am a systems researcher focused on cyber security. My team builds tools, datasets and testbeds to find and study security problems in real software and devices.</p>
+<nav class="toc" aria-label="On this page">
+<h2>On this page</h2>
+<p>Research areas</p>
+<ul>
+<li><a href="#supply-chain">Software supply chain security</a></li>
+<li><a href="#detection">Detection and response</a></li>
+<li><a href="#ai">AI and security</a></li>
+<li><a href="#web">Web security</a></li>
+<li><a href="#iot">IoT and critical infrastructure security</a></li>
+<li><a href="#blockchain">Blockchain and distributed systems</a></li>
+<li><a href="#energy">Energy efficiency and sustainability</a></li>
+</ul>
+<p>Results, funding and people</p>
+<ul>
+<li><a href="#disclosures">Malicious packages reported to PyPI</a></li>
+<li><a href="#datasets">Datasets and tools</a></li>
+<li><a href="#grants">Grants</a></li>
+<li><a href="#students">Research students, and how to apply</a></li>
+<li><a href="#testbeds">Testbeds and deployments</a></li>
+<li><a href="#collaborators">International collaborators</a></li>
+</ul>
+</nav>
+<h2 id="supply-chain">Software supply chain security</h2>
+<p>Most modern software depends on open-source packages. Attackers exploit this by publishing malicious packages that steal login details, collect data or give them remote access to a computer.</p>
+<p>My team develops ways to detect these packages. We run each package in an isolated environment and record its behaviour with extended Berkeley Packet Filter (eBPF), a Linux technology for observing what a system does. A machine learning model then uses these records to flag packages that are likely to be malicious. We also check package code <a href="#disclosures">without running it</a>.</p>
+<p>This work builds on FUSE, a tool I developed to find faults and unusual behaviour in running software.</p>
 <ul>
 <li><a href="https://eprints.qut.edu.au/262864">DySec paper</a> (IEEE TIFS, 2026)</li>
 <li><a href="https://arxiv.org/abs/2604.26219">eDySec paper</a> (arXiv, 2026)</li>
@@ -24,20 +49,93 @@
 <li><a href="https://eprints.qut.edu.au/248577">Paper on package metadata</a> (ACM Web Conference, 2024)</li>
 <li><a href="https://eprints.qut.edu.au/243145">FUSE paper</a> (ICSOC, 2023)</li>
 </ul>
-<h2>Datasets and tools</h2>
-<div class="tbl"><table>
-<thead><tr><th>Name</th><th>What it is</th><th>Paper</th><th>Link</th></tr></thead>
-<tbody>
-<tr><td>QUT-DV25</td><td>Behaviour data from 14,271 Python packages, of which 7,127 are malicious</td><td><a href="https://arxiv.org/abs/2505.13804">NeurIPS 2025</a></td><td><a href="https://doi.org/10.7910/DVN/LBMXJY">Data</a>, <a href="https://github.com/tanzirmehedi/QUT-DV25">code</a></td></tr>
-<tr><td>DySec</td><td>Detects malicious PyPI packages from their behaviour during installation</td><td><a href="https://eprints.qut.edu.au/262864">IEEE TIFS 2026</a></td><td>See paper</td></tr>
-<tr><td>eDySec</td><td>A version of DySec that uses fewer features and explains its results</td><td><a href="https://arxiv.org/abs/2604.26219">arXiv 2026</a></td><td>See paper</td></tr>
-<tr><td>FUSE</td><td>Watches running software with eBPF to find and limit faults</td><td><a href="https://eprints.qut.edu.au/243145">ICSOC 2023</a></td><td>See paper</td></tr>
-</tbody></table></div>
-<p>The code for these tools is in repositories run by my students. Each paper links to its code.</p>
+<h2 id="detection">Detection and response</h2>
+<p>Security teams receive large numbers of alerts, which makes it hard to find the real attacks quickly. I study how monitoring software while it runs, connecting related events, and using AI can help these teams.</p>
+<ul>
+<li>Runtime monitoring: FUSE uses eBPF to monitor microservices while they run, and finds faults and unusual behaviour. We later used it to detect malicious packages. <a href="https://eprints.qut.edu.au/243145">FUSE paper</a> (ICSOC, 2023)</li>
+<li>Event correlation: we compare how the detection rules of two security platforms, Wazuh and Elastic, connect events over time.</li>
+<li>Alert triage: we test how well Claude and other large language models (LLMs) can assess security alerts in a security operations centre (SOC).</li>
+</ul>
+<h2 id="ai">AI and security</h2>
+<p>I study two questions: how AI can support security teams, and what security risks AI systems create.</p>
+<h3>AI for cyber security</h3>
+<ul>
+<li>Risk assessment: with Flame Tree Cyber, we surveyed more than 100 Australian cyber security practitioners to learn which risk assessment frameworks they use, and how they use AI in this work. We will present the results at cyber security conferences in 2027.</li>
+<li>Alert triage: my research students study how LLMs can help analysts assess security alerts.</li>
+<li>Tool development: we used AI and LLMs to help build our static analysis system for malicious packages. The core detector is not an AI model. <a href="#disclosures">View our malware detection results</a>.</li>
+</ul>
+<h3>Security of AI systems</h3>
+<ul>
+<li>AI coding agents: we study the security risks of these agents and of the skills they use.</li>
+<li>AI-generated code: my research students study how much developers trust code written by LLMs.</li>
+</ul>
+<h2 id="web">Web security</h2>
+<p>Web pages sometimes contain links with typing mistakes. We found links to more than 570,000 dot-com domains that were not registered. An attacker could register one of these domains and send its visitors to phishing pages or malicious downloads. IBM published <a href="https://www.ibm.com/think/insights/phantom-domains-create-hijackable-hyperlinks">an article about this work</a>.</p>
+<ul>
+<li><a href="https://eprints.qut.edu.au/245862/">Hyperlink Hijacking paper</a> (ACM Web Conference, 2024)</li>
+</ul>
+<h2 id="iot">IoT and critical infrastructure security</h2>
+<p>Many Internet of Things (IoT) devices have little computing power and energy, which makes them hard to protect. I have worked on attacks on LoRaWAN, a wireless network for IoT devices, on post-quantum cryptography for IoT devices, and on detecting attacks in electricity substations. Our paper on selective jamming of LoRaWAN received the Best Paper Award at MobiQuitous 2017.</p>
+<ul class="pubs">
+<li data-topic="i"><span class="tag">[MobiQuitous'17]</span> <a href="https://scholar.google.com/scholar?q=%22Selective%20Jamming%20of%20LoRaWAN%20using%20Commodity%20Hardware%22">Selective Jamming of LoRaWAN using Commodity Hardware</a>. Aras et al. MobiQuitous, 2017. <strong>Best Paper Award.</strong></li>
+<li data-topic="c"><span class="tag">[Access'25]</span> <a href="https://scholar.google.com/scholar?q=%22Anomaly%20Detection%20for%20GOOSE%20Spoofing%20Attacks%20in%20Digital%20Substations%20Using%20Deep%20Learning%20Models%3A%20A%20DNN%20and%20LSTM%20Approach%22">Anomaly Detection for GOOSE Spoofing Attacks in Digital Substations Using Deep Learning Models: A DNN and LSTM Approach</a>. Fernando et al. IEEE Access, 2025.</li>
+<li data-topic="i"><span class="tag">[SenSys'26]</span> <a href="https://scholar.google.com/scholar?q=%22On%20the%20Energy%20Cost%20of%20Post-Quantum%20Key%20Establishment%20in%20Wireless%20Low-Power%20Personal%20Area%20Networks%22">On the Energy Cost of Post-Quantum Key Establishment in Wireless Low-Power Personal Area Networks</a>. Liu, <strong>Ramachandran</strong> and Jurdak. ACM/IEEE SenSys, 2026.</li>
+</ul>
+<details><summary>More papers on this topic (4)</summary>
+<ul class="pubs">
+<li data-topic="i"><span class="tag">[CYBCONF'17]</span> <a href="https://scholar.google.com/scholar?q=%22Exploring%20the%20Security%20Vulnerabilities%20of%20LoRa%22">Exploring the Security Vulnerabilities of LoRa</a>. Aras, <strong>Ramachandran</strong>, Lawrence and Hughes. IEEE CYBCONF, 2017.</li>
+<li data-topic="c"><span class="tag">[SPEC'22]</span> <a href="https://scholar.google.com/scholar?q=%22Manipulation%20of%20Actual%20Demand%20in%20Electric%20Vehicles%20%28MaD%20EV%29%3A%20A%20Cyber-Security%20Perspective%22">Manipulation of Actual Demand in Electric Vehicles (MaD EV): A Cyber-Security Perspective</a>. Nisar et al. IEEE Southern Power Electronics Conference (SPEC), 2022.</li>
+<li data-topic="i"><span class="tag">[IoTDI'24]</span> <a href="https://scholar.google.com/scholar?q=%22Towards%20Quantum%20Resilient%20IoT%3A%20A%20Backward-Compatible%20Approach%20to%20Secure%20BLE%20Key%20Exchange%20Against%20Quantum%20Threats%22">Towards Quantum Resilient IoT: A Backward-Compatible Approach to Secure BLE Key Exchange Against Quantum Threats</a>. Liu, <strong>Ramachandran</strong> and Jurdak. ACM/IEEE IoTDI, 2024.</li>
+<li data-topic="i"><span class="tag">[arXiv'24]</span> <a href="https://arxiv.org/abs/2401.17538">Post-Quantum Cryptography for Internet of Things: A Survey on Performance and Optimization</a>. Liu, <strong>Ramachandran</strong> and Jurdak. arXiv preprint, 2024.</li>
+</ul>
+</details>
+<h2 id="blockchain">Blockchain and distributed systems</h2>
+<p>Organisations often need to share data when they do not fully trust each other. I work on systems that make this possible without a central operator. One example is <a href="projects.html#trinity">Trinity</a>, which uses a blockchain to keep a record of the data that organisations share.</p>
+<ul class="pubs">
+<li data-topic="b"><span class="tag">[ICBC'19]</span> <a href="https://eprints.qut.edu.au/209247">Trinity: A Byzantine Fault-Tolerant Distributed Publish-Subscribe System with Immutable Blockchain-based Persistence</a>. <strong>Ramachandran</strong> et al. IEEE ICBC, 2019.</li>
+<li data-topic="b"><span class="tag">[Blockchain'24]</span> <a href="https://eprints.qut.edu.au/248984">DPPS: A Decentralised Publish-Process-Subscribe Middleware With Verifiable Computations</a>. Jabbari et al. IEEE International Conference on Blockchain, 2024.</li>
+<li data-topic="b"><span class="tag">[CSUR'24]</span> <a href="https://eprints.qut.edu.au/246110">Blockchain Data Storage Optimisations: A Comprehensive Survey</a>. Heo, <strong>Ramachandran</strong>, Dorri and Jurdak. ACM Computing Surveys, 2024.</li>
+</ul>
+<details><summary>More papers on this topic (5)</summary>
+<ul class="pubs">
+<li data-topic="b"><span class="tag">[arXiv'24]</span> <a href="https://arxiv.org/abs/2410.15568">ZK-DPPS: A Zero-Knowledge Decentralised Data Sharing and Processing Middleware</a>. Jabbari et al. arXiv preprint, 2024.</li>
+<li data-topic="b"><span class="tag">[BCCA'26]</span> <a href="https://scholar.google.com/scholar?q=%22D4PS%3A%20A%20Decentralised%20Privacy-Preserving%20Publish-Process-Subscribe%20Middleware%22">D4PS: A Decentralised Privacy-Preserving Publish-Process-Subscribe Middleware</a>. Jabbari, <strong>Ramachandran</strong> and Jurdak. International Conference on Blockchain Computing and Applications (BCCA), 2026.</li>
+<li data-topic="b"><span class="tag">[ICBC'23]</span> <a href="https://eprints.qut.edu.au/238285">DeWS: Decentralized and Byzantine Fault-tolerant Web Services</a>. <strong>Ramachandran</strong>, Tran and Jurdak. IEEE ICBC, 2023.</li>
+<li data-topic="b"><span class="tag">[TNSM'22]</span> <a href="https://eprints.qut.edu.au/235902">Blockchain-aided and Privacy-preserving Data Governance in Multi-stakeholder Applications</a>. Garcia, <strong>Ramachandran</strong>, Jurdak and Ueyama. IEEE Transactions on Network and Service Management, 2022.</li>
+<li data-topic="b"><span class="tag">[MobiSys'19]</span> <a href="https://scholar.google.com/scholar?q=%22Micropayments%20for%20Trusted%20Vehicular%20Services%20using%20MOTIVE%22">Micropayments for Trusted Vehicular Services using MOTIVE</a>. <strong>Ramachandran</strong> et al. ACM MobiSys (video), 2019.</li>
+</ul>
+</details>
+<h2 id="energy">Energy efficiency and sustainability</h2>
+<p>I study how computing systems can use less energy. This work started in my PhD, where I measured the energy cost of updating software on wireless sensor networks.</p>
+<p>It now covers battery-free IoT devices, the energy cost of post-quantum cryptography on low-power devices, and energy-aware blockchain mining. I also work on the design of electricity distribution networks, including a project with Energy Queensland.</p>
+<ul class="pubs">
+<li data-topic="i"><span class="tag">[SenSys'26]</span> <a href="https://scholar.google.com/scholar?q=%22On%20the%20Energy%20Cost%20of%20Post-Quantum%20Key%20Establishment%20in%20Wireless%20Low-Power%20Personal%20Area%20Networks%22">On the Energy Cost of Post-Quantum Key Establishment in Wireless Low-Power Personal Area Networks</a>. Liu, <strong>Ramachandran</strong> and Jurdak. ACM/IEEE SenSys, 2026.</li>
+<li data-topic="c"><span class="tag">[CAEE'26]</span> <a href="https://scholar.google.com/scholar?q=%22Decentralised%20Grid%20Architectures%20for%20Electricity%20Distribution%20Networks%3A%20A%20Survey%22">Decentralised Grid Architectures for Electricity Distribution Networks: A Survey</a>. Moghaddasi et al. Computers and Electrical Engineering, 2026.</li>
+<li data-topic="i"><span class="tag">[TOSN'21]</span> <a href="https://scholar.google.com/scholar?q=%22AsTAR%3A%20Sustainable%20Energy%20Harvesting%20for%20the%20Internet%20of%20Things%20through%20Adaptive%20Task%20Scheduling%22">AsTAR: Sustainable Energy Harvesting for the Internet of Things through Adaptive Task Scheduling</a>. Yang et al. ACM Transactions on Sensor Networks, 2021.</li>
+</ul>
+<details><summary>More papers on this topic (6)</summary>
+<ul class="pubs">
+<li data-topic="b"><span class="tag">[ICBC'25]</span> <a href="https://scholar.google.com/scholar?q=%22Optimizing%20Energy%20Costs%20in%20Blockchain%20Mining%3A%20A%20Multi-Source%20Approach%22">Optimizing Energy Costs in Blockchain Mining: A Multi-Source Approach</a>. Cho et al. IEEE ICBC, 2025.</li>
+<li data-topic="b"><span class="tag">[DAPPS'24]</span> <a href="https://scholar.google.com/scholar?q=%22ProfitMax%3A%20Optimizing%20Blockchain%20Mining%20for%20Energy%20Efficiency%20and%20Profitability%22">ProfitMax: Optimizing Blockchain Mining for Energy Efficiency and Profitability</a>. Cho et al. IEEE DAPPS, 2024.</li>
+<li data-topic="i"><span class="tag">[IPSN'22]</span> <a href="https://scholar.google.com/scholar?q=%22Trade-off%20Analysis%20of%20Inference%20Accuracy%20and%20Resource%20Usage%20for%20Energy-Positive%20Activity%20Recognition%22">Trade-off Analysis of Inference Accuracy and Resource Usage for Energy-Positive Activity Recognition</a>. Tran et al. ACM/IEEE IPSN (poster), 2022.</li>
+<li data-topic="b"><span class="tag">[ICCCN'21]</span> <a href="https://scholar.google.com/scholar?q=%22Blockchain-enabled%20Personalized%20Incentives%20for%20Sustainable%20Behavior%20in%20Smart%20Cities%22">Blockchain-enabled Personalized Incentives for Sustainable Behavior in Smart Cities</a>. Kahya et al. ICCCN (BLESS workshop), 2021.</li>
+<li data-topic="i"><span class="tag">[Sensors J'15]</span> <a href="https://scholar.google.com/scholar?q=%22Measuring%20and%20Modeling%20the%20Energy%20Cost%20of%20Reconfiguration%20in%20Sensor%20Networks%22">Measuring and Modeling the Energy Cost of Reconfiguration in Sensor Networks</a>. <strong>Ramachandran</strong> et al. IEEE Sensors Journal, 2015.</li>
+<li data-topic="i"><span class="tag">[WoWMoM'13]</span> <a href="https://scholar.google.com/scholar?q=%22Energy%20aware%20software%20evolution%20for%20Wireless%20Sensor%20Networks%22">Energy aware software evolution for Wireless Sensor Networks</a>. Hughes et al. IEEE WoWMoM, 2013.</li>
+</ul>
+</details>
 <h2 id="disclosures">Malicious packages reported to PyPI</h2>
+<p>The Python Package Index (PyPI) is the main public repository of Python software. Across two studies, our reports led PyPI to remove <strong>31 malicious packages</strong>, and one malicious version of another package:</p>
+<ul>
+<li>28 packages reported through our static analysis project with Flame Tree Cyber</li>
+<li>3 packages, and version 0.0.0 of Pytonlib, reported through the QUT-DV25 study.</li>
+</ul>
 <h3>Static analysis with Flame Tree Cyber</h3>
-<p>We built a static analysis system with Flame Tree Cyber. Between 25 November and 14 December 2026, it scanned more than one million PyPI packages. The system flags the latest version of a package. Our team then checked older versions by hand. We also reported some packages that PyPI search results already named as malware.</p>
-<p>In total, we reported 59 package versions to PyPI. PyPI removed 53 of them, from 28 packages, and more removals are under way. PyPI did not treat the other 6 versions, from 4 packages, as malware. We checked that all 28 packages are no longer on PyPI.</p>
+<p>We built a system that checks the code of a package without running it. Between 24 November and 14 December 2026, it scanned more than one million PyPI packages. The system checks only the latest version of a package, so our team checked older versions by hand. We also reported some packages that PyPI search results already named as malware.</p>
+<p>One package can have several versions, and we report each version separately. In total, we reported 59 versions:</p>
+<ul>
+<li>PyPI removed 53 versions, which belonged to 28 packages. We checked that all 28 packages are no longer on PyPI.</li>
+<li>PyPI did not treat the other 6 versions, which belonged to 4 packages, as malware.</li>
+</ul>
 <div class="tbl"><table>
 <thead><tr><th>Package</th><th>Versions removed</th><th>What the code did (from our report)</th><th>Reported</th></tr></thead>
 <tbody>
@@ -71,93 +169,47 @@
 <tr><td>whatalovelyday</td><td>1</td><td>Hidden loader that receives and runs remote code</td><td>10&nbsp;Dec&nbsp;2026</td></tr>
 </tbody></table></div>
 <h3>QUT-DV25 study</h3>
-<p>We found these packages in the QUT-DV25 study. Before our study, they were labelled as safe, and each had thousands of downloads. We reported them to PyPI, and PyPI removed them. The <a href="https://arxiv.org/abs/2505.13804">QUT-DV25 paper</a> gives the details.</p>
+<p>We found these 4 packages when we analysed the QUT-DV25 dataset. They had been labelled as safe, and each had thousands of downloads. We reported them to PyPI. PyPI removed three of the packages completely. For Pytonlib, it removed only version 0.0.0, and the other versions are still available. The <a href="https://arxiv.org/abs/2505.13804">QUT-DV25 paper</a> gives the details.</p>
 <!-- TO ADD A PACKAGE: copy one tr line. Do not link to the package. -->
 <div class="tbl"><table>
 <thead><tr><th>Package</th><th>Version</th><th>What the code did</th><th>Result</th></tr></thead>
 <tbody>
 <tr><td>vermillion</td><td>0.5</td><td>Sent data to a server controlled by the attacker</td><td>Removed by PyPI</td></tr>
 <tr><td>eth-abcde</td><td>0.2.3</td><td>Gave attackers remote access and stole login details</td><td>Removed by PyPI</td></tr>
-<tr><td>Pytonlib</td><td>0.0.0</td><td>Scanned the network for other computers and open ports</td><td>Removed by PyPI</td></tr>
+<tr><td>Pytonlib</td><td>0.0.0</td><td>Scanned the network for other computers and open ports</td><td>This version removed by PyPI</td></tr>
 <tr><td>infoind</td><td>3897</td><td>Collected data in secret and gave attackers remote access</td><td>Removed by PyPI</td></tr>
 </tbody></table></div>
-<h2 id="detection">Detection and response</h2>
-<p>Our eBPF tools watch Linux systems while they run. We designed them for cloud environments, such as microservices.</p>
-<ul>
-<li>FUSE monitors microservices while they run, to find faults and unusual behaviour. We later used it to detect malicious packages. <a href="https://eprints.qut.edu.au/243145">FUSE paper</a> (ICSOC, 2023)</li>
-<li>We compare how Wazuh and Elastic correlate events over time in detection rules.</li>
-<li>We test how well Claude and other LLMs can triage security alerts in a security operations centre (SOC).</li>
-</ul>
-<h2>Web security</h2>
-<p>Web pages sometimes contain links with typing mistakes. We found links to more than 570,000 dot-com domains that were not registered. An attacker could register these domains and receive the visitors. IBM published <a href="https://www.ibm.com/think/insights/phantom-domains-create-hijackable-hyperlinks">an article about this work</a>.</p>
-<ul>
-<li><a href="https://eprints.qut.edu.au/245862/">Hyperlink Hijacking paper</a> (ACM Web Conference, 2024)</li>
-</ul>
-<h2 id="ai">AI and security</h2>
-<p>I study how large language models (LLMs) can help security teams, and where they make mistakes.</p>
-<ul>
-<li>We used AI and LLMs to help build our static analysis system for malicious PyPI packages. The core detector is not an AI model. <a href="#disclosures">See the results</a>.</li>
-<li>With Flame Tree Cyber, we surveyed more than 100 cyber security practitioners in Australia. We asked which frameworks they use for cyber risk assessment, and how they use AI in this work. We will present the results at cyber security conferences in 2027.</li>
-<li>My research students study LLM-assisted triage of security alerts, and how much developers trust code written by LLMs.</li>
-<li>We study the security risks of AI coding agents and the skills they use.</li>
-</ul>
-<h2>IoT and critical infrastructure security</h2>
-<p>I have worked on attacks on LoRaWAN, post-quantum cryptography for IoT devices, and attack detection in electricity substations. Our paper on selective jamming of LoRaWAN received the Best Paper Award at MobiQuitous 2017.</p>
-<ul class="pubs">
-<li data-topic="i"><span class="tag">[MobiQuitous'17]</span> <a href="https://scholar.google.com/scholar?q=%22Selective%20Jamming%20of%20LoRaWAN%20using%20Commodity%20Hardware%22">Selective Jamming of LoRaWAN using Commodity Hardware</a>. Aras et al. MobiQuitous, 2017. <strong>Best Paper Award.</strong></li>
-<li data-topic="i"><span class="tag">[CYBCONF'17]</span> <a href="https://scholar.google.com/scholar?q=%22Exploring%20the%20Security%20Vulnerabilities%20of%20LoRa%22">Exploring the Security Vulnerabilities of LoRa</a>. Aras, <strong>Ramachandran</strong>, Lawrence and Hughes. IEEE CYBCONF, 2017.</li>
-<li data-topic="c"><span class="tag">[Access'25]</span> <a href="https://scholar.google.com/scholar?q=%22Anomaly%20Detection%20for%20GOOSE%20Spoofing%20Attacks%20in%20Digital%20Substations%20Using%20Deep%20Learning%20Models%3A%20A%20DNN%20and%20LSTM%20Approach%22">Anomaly Detection for GOOSE Spoofing Attacks in Digital Substations Using Deep Learning Models: A DNN and LSTM Approach</a>. Fernando et al. IEEE Access, 2025.</li>
-<li data-topic="c"><span class="tag">[SPEC'22]</span> <a href="https://scholar.google.com/scholar?q=%22Manipulation%20of%20Actual%20Demand%20in%20Electric%20Vehicles%20%28MaD%20EV%29%3A%20A%20Cyber-Security%20Perspective%22">Manipulation of Actual Demand in Electric Vehicles (MaD EV): A Cyber-Security Perspective</a>. Nisar et al. IEEE Southern Power Electronics Conference (SPEC), 2022.</li>
-<li data-topic="i"><span class="tag">[SenSys'26]</span> <a href="https://scholar.google.com/scholar?q=%22On%20the%20Energy%20Cost%20of%20Post-Quantum%20Key%20Establishment%20in%20Wireless%20Low-Power%20Personal%20Area%20Networks%22">On the Energy Cost of Post-Quantum Key Establishment in Wireless Low-Power Personal Area Networks</a>. Liu, <strong>Ramachandran</strong> and Jurdak. ACM/IEEE SenSys, 2026.</li>
-<li data-topic="i"><span class="tag">[IoTDI'24]</span> <a href="https://scholar.google.com/scholar?q=%22Towards%20Quantum%20Resilient%20IoT%3A%20A%20Backward-Compatible%20Approach%20to%20Secure%20BLE%20Key%20Exchange%20Against%20Quantum%20Threats%22">Towards Quantum Resilient IoT: A Backward-Compatible Approach to Secure BLE Key Exchange Against Quantum Threats</a>. Liu, <strong>Ramachandran</strong> and Jurdak. ACM/IEEE IoTDI, 2024.</li>
-<li data-topic="i"><span class="tag">[arXiv'24]</span> <a href="https://arxiv.org/abs/2401.17538">Post-Quantum Cryptography for Internet of Things: A Survey on Performance and Optimization</a>. Liu, <strong>Ramachandran</strong> and Jurdak. arXiv preprint, 2024.</li>
-</ul>
-<h2>Blockchain and distributed systems</h2>
-<p>I work on systems that help organisations share data when they do not fully trust each other. Trinity, a publish-subscribe system that uses blockchain, is one example.</p>
-<ul class="pubs">
-<li data-topic="b"><span class="tag">[ICBC'19]</span> <a href="https://eprints.qut.edu.au/209247">Trinity: A Byzantine Fault-Tolerant Distributed Publish-Subscribe System with Immutable Blockchain-based Persistence</a>. <strong>Ramachandran</strong> et al. IEEE ICBC, 2019.</li>
-<li data-topic="b"><span class="tag">[Blockchain'24]</span> <a href="https://eprints.qut.edu.au/248984">DPPS: A Decentralised Publish-Process-Subscribe Middleware With Verifiable Computations</a>. Jabbari et al. IEEE International Conference on Blockchain, 2024.</li>
-<li data-topic="b"><span class="tag">[arXiv'24]</span> <a href="https://arxiv.org/abs/2410.15568">ZK-DPPS: A Zero-Knowledge Decentralised Data Sharing and Processing Middleware</a>. Jabbari et al. arXiv preprint, 2024.</li>
-<li data-topic="b"><span class="tag">[BCCA'26]</span> <a href="https://scholar.google.com/scholar?q=%22D4PS%3A%20A%20Decentralised%20Privacy-Preserving%20Publish-Process-Subscribe%20Middleware%22">D4PS: A Decentralised Privacy-Preserving Publish-Process-Subscribe Middleware</a>. Jabbari, <strong>Ramachandran</strong> and Jurdak. International Conference on Blockchain Computing and Applications (BCCA), 2026.</li>
-<li data-topic="b"><span class="tag">[ICBC'23]</span> <a href="https://eprints.qut.edu.au/238285">DeWS: Decentralized and Byzantine Fault-tolerant Web Services</a>. <strong>Ramachandran</strong>, Tran and Jurdak. IEEE ICBC, 2023.</li>
-<li data-topic="b"><span class="tag">[TNSM'22]</span> <a href="https://eprints.qut.edu.au/235902">Blockchain-aided and Privacy-preserving Data Governance in Multi-stakeholder Applications</a>. Garcia, <strong>Ramachandran</strong>, Jurdak and Ueyama. IEEE Transactions on Network and Service Management, 2022.</li>
-<li data-topic="b"><span class="tag">[CSUR'24]</span> <a href="https://eprints.qut.edu.au/246110">Blockchain Data Storage Optimisations: A Comprehensive Survey</a>. Heo, <strong>Ramachandran</strong>, Dorri and Jurdak. ACM Computing Surveys, 2024.</li>
-<li data-topic="b"><span class="tag">[MobiSys'19]</span> <a href="https://scholar.google.com/scholar?q=%22Micropayments%20for%20Trusted%20Vehicular%20Services%20using%20MOTIVE%22">Micropayments for Trusted Vehicular Services using MOTIVE</a>. <strong>Ramachandran</strong> et al. ACM MobiSys (video), 2019.</li>
-</ul>
-<h2 id="energy">Energy efficiency and sustainability</h2>
-<p>I work on making computing systems use less energy, from battery-free IoT devices to blockchain mining. This work started in my PhD, where I measured the energy cost of updating software on sensor networks. It now includes the energy cost of post-quantum cryptography on low-power devices, energy-aware blockchain mining, and grid architectures for electricity networks. I also worked on an Energy Queensland project on grid architecture.</p>
-<ul class="pubs">
-<li data-topic="i"><span class="tag">[SenSys'26]</span> <a href="https://scholar.google.com/scholar?q=%22On%20the%20Energy%20Cost%20of%20Post-Quantum%20Key%20Establishment%20in%20Wireless%20Low-Power%20Personal%20Area%20Networks%22">On the Energy Cost of Post-Quantum Key Establishment in Wireless Low-Power Personal Area Networks</a>. Liu, <strong>Ramachandran</strong> and Jurdak. ACM/IEEE SenSys, 2026.</li>
-<li data-topic="c"><span class="tag">[CAEE'26]</span> <a href="https://scholar.google.com/scholar?q=%22Decentralised%20Grid%20Architectures%20for%20Electricity%20Distribution%20Networks%3A%20A%20Survey%22">Decentralised Grid Architectures for Electricity Distribution Networks: A Survey</a>. Moghaddasi et al. Computers and Electrical Engineering, 2026.</li>
-<li data-topic="b"><span class="tag">[ICBC'25]</span> <a href="https://scholar.google.com/scholar?q=%22Optimizing%20Energy%20Costs%20in%20Blockchain%20Mining%3A%20A%20Multi-Source%20Approach%22">Optimizing Energy Costs in Blockchain Mining: A Multi-Source Approach</a>. Cho et al. IEEE ICBC, 2025.</li>
-<li data-topic="b"><span class="tag">[DAPPS'24]</span> <a href="https://scholar.google.com/scholar?q=%22ProfitMax%3A%20Optimizing%20Blockchain%20Mining%20for%20Energy%20Efficiency%20and%20Profitability%22">ProfitMax: Optimizing Blockchain Mining for Energy Efficiency and Profitability</a>. Cho et al. IEEE DAPPS, 2024.</li>
-<li data-topic="i"><span class="tag">[IPSN'22]</span> <a href="https://scholar.google.com/scholar?q=%22Trade-off%20Analysis%20of%20Inference%20Accuracy%20and%20Resource%20Usage%20for%20Energy-Positive%20Activity%20Recognition%22">Trade-off Analysis of Inference Accuracy and Resource Usage for Energy-Positive Activity Recognition</a>. Tran et al. ACM/IEEE IPSN (poster), 2022.</li>
-<li data-topic="i"><span class="tag">[TOSN'21]</span> <a href="https://scholar.google.com/scholar?q=%22AsTAR%3A%20Sustainable%20Energy%20Harvesting%20for%20the%20Internet%20of%20Things%20through%20Adaptive%20Task%20Scheduling%22">AsTAR: Sustainable Energy Harvesting for the Internet of Things through Adaptive Task Scheduling</a>. Yang et al. ACM Transactions on Sensor Networks, 2021.</li>
-<li data-topic="b"><span class="tag">[ICCCN'21]</span> <a href="https://scholar.google.com/scholar?q=%22Blockchain-enabled%20Personalized%20Incentives%20for%20Sustainable%20Behavior%20in%20Smart%20Cities%22">Blockchain-enabled Personalized Incentives for Sustainable Behavior in Smart Cities</a>. Kahya et al. ICCCN (BLESS workshop), 2021.</li>
-<li data-topic="i"><span class="tag">[Sensors J'15]</span> <a href="https://scholar.google.com/scholar?q=%22Measuring%20and%20Modeling%20the%20Energy%20Cost%20of%20Reconfiguration%20in%20Sensor%20Networks%22">Measuring and Modeling the Energy Cost of Reconfiguration in Sensor Networks</a>. <strong>Ramachandran</strong> et al. IEEE Sensors Journal, 2015.</li>
-<li data-topic="i"><span class="tag">[WoWMoM'13]</span> <a href="https://scholar.google.com/scholar?q=%22Energy%20aware%20software%20evolution%20for%20Wireless%20Sensor%20Networks%22">Energy aware software evolution for Wireless Sensor Networks</a>. Hughes et al. IEEE WoWMoM, 2013.</li>
-</ul>
-<h2>Grants</h2>
-<ul>
-<li>Smart Intersection Control for Enhanced Road Safety of Vulnerable Pedestrians. Australian Government, National Road Safety Action Grants Program. $443,981.</li>
-<li>Trusted Automation for Industrial Internet of Things. CSIRO Data61 Next Generation Graduates Program. $1,019,730.</li>
-<li>A Distributed and Decentralised Grid Architecture for Managing Distribution Networks with High Penetration of Distributed Energy Resources. Energy Queensland. $153,272.</li>
-<li>Software security with a focus on critical technologies. Cyber Security CRC, 2022. $241,954. Chief Investigator.</li>
-<li>Use of Trinity in Australian freight supply chains. iMOVE CRC PhD scholarship, 2021. $120,000. Chief Investigator.</li>
-<li>Dynamic Analysis of Open-source Software using eBPF. Cyber Security CRC Honours Scholarship. $10,700.</li>
-</ul>
-<h2>Testbeds and deployments</h2>
-<ul>
-<li>20-node Raspberry Pi testbed at the Trusted Networks Lab, QUT.</li>
-<li>Smart campus IoT testbed at the University of Southern California.</li>
-<li>15-node LoRa testbed at KU Leuven, 2017.</li>
-<li>LoRa-based smart fridge for blood and vaccines in Kikwit, DR Congo, 2016.</li>
-<li>50-node µPnP IoT testbed at KU Leuven, 2015.</li>
-</ul>
+<h2 id="datasets">Datasets and tools</h2>
+<div class="tbl"><table>
+<thead><tr><th>Name</th><th>What it is</th><th>Paper</th><th>Link</th></tr></thead>
+<tbody>
+<tr><td>QUT-DV25</td><td>Behaviour data from 14,271 Python packages, of which 7,127 are malicious</td><td><a href="https://arxiv.org/abs/2505.13804">NeurIPS 2025</a></td><td><a href="https://doi.org/10.7910/DVN/LBMXJY">Data</a>, <a href="https://github.com/tanzirmehedi/QUT-DV25">code</a></td></tr>
+<tr><td>DySec</td><td>Detects malicious PyPI packages by analysing their behaviour during installation</td><td><a href="https://eprints.qut.edu.au/262864">IEEE TIFS 2026</a></td><td>See paper</td></tr>
+<tr><td>eDySec</td><td>A version of DySec that uses fewer features and explains its results</td><td><a href="https://arxiv.org/abs/2604.26219">arXiv 2026</a></td><td>See paper</td></tr>
+<tr><td>FUSE</td><td>Monitors running software with eBPF to find and limit faults</td><td><a href="https://eprints.qut.edu.au/243145">ICSOC 2023</a></td><td>See paper</td></tr>
+</tbody></table></div>
+<p>The code for these tools is in repositories run by my students. Each paper links to its code.</p>
+<h2 id="grants">Grants</h2>
+<div class="tbl"><table class="wide">
+<thead><tr><th>Project</th><th>Funding body</th><th>Funding</th></tr></thead>
+<tbody>
+<tr><td>Trusted Automation for Industrial Internet of Things</td><td>CSIRO Data61, Next Generation Graduates Program</td><td>$1,019,730</td></tr>
+<tr><td>Smart Intersection Control for Enhanced Road Safety of Vulnerable Pedestrians</td><td>Australian Government, National Road Safety Action Grants Program</td><td>$443,981</td></tr>
+<tr><td>Software security with a focus on critical technologies (2022, Chief Investigator)</td><td>Cyber Security CRC</td><td>$241,954</td></tr>
+<tr><td>A Distributed and Decentralised Grid Architecture for Managing Distribution Networks with High Penetration of Distributed Energy Resources</td><td>Energy Queensland</td><td>$153,272</td></tr>
+<tr><td>Use of Trinity in Australian freight supply chains (2021, Chief Investigator)</td><td>iMOVE CRC, PhD scholarship</td><td>$120,000</td></tr>
+<tr><td>Dynamic Analysis of Open-source Software using eBPF</td><td>Cyber Security CRC, Honours Scholarship</td><td>$10,700</td></tr>
+</tbody></table></div>
 <h2 id="students">Research students</h2>
-<h3>For prospective students</h3>
-<p>I supervise PhD, MPhil and Honours students in software supply chain security, malicious package detection, web security, IoT security, and cyber governance, risk and compliance.</p>
-<p>If you want to work with me, please email me with your CV, your academic transcript, and one paragraph about the topic you want to study. My email address is under <a href="index.html#contact">Contact</a>. QUT asks for your proposed supervisor's support before you submit an expression of interest. Read the <a href="https://www.qut.edu.au/study/applying/phd-and-research-degree-applications">QUT research degree application steps</a>.</p>
+<h3>Interested in a PhD or MPhil?</h3>
+<p>I supervise PhD, MPhil and Honours students in software supply chain security, malicious package detection, AI and security, web security, IoT security, and cyber governance, risk and compliance.</p>
+<p>If you want to work with me, <a href="index.html#contact">email me</a> with:</p>
+<ul>
+<li>your CV</li>
+<li>your academic transcript</li>
+<li>one paragraph about the topic you want to study, and why it interests you.</li>
+</ul>
+<p>QUT asks for your proposed supervisor's support before you submit an expression of interest. Read the <a href="https://www.qut.edu.au/study/applying/phd-and-research-degree-applications">QUT research degree application steps</a>.</p>
 <h3>Current and past research students (selected)</h3>
 <p>I am, or was, an associate supervisor for these projects at QUT.</p>
 <ul>
@@ -170,7 +222,15 @@
 <li>A Quantitative Assessment of Satellite (LEO and GEO) and Terrestrial Networks for Robust IoT Implementations</li>
 <li>Preventing cyber-attacks in cyber-physical microgrid systems</li>
 </ul>
-<h2>International collaborators</h2>
+<h2 id="testbeds">Testbeds and deployments</h2>
+<ul>
+<li>20-node Raspberry Pi testbed at the Trusted Networks Lab, QUT.</li>
+<li>Smart campus IoT testbed at the University of Southern California.</li>
+<li>15-node LoRa testbed at KU Leuven, 2017.</li>
+<li>LoRa-based smart fridge for blood and vaccines in Kikwit, DR Congo, 2016.</li>
+<li>50-node µPnP IoT testbed at KU Leuven, 2015.</li>
+</ul>
+<h2 id="collaborators">International collaborators</h2>
 <ul>
 <li>Prof. Jo Ueyama, University of São Paulo, Brazil</li>
 <li>Prof. Martin Fleischmann, Technical University of Rosenheim, Germany</li>
@@ -178,7 +238,7 @@
 <li>Prof. Danny Hughes, KU Leuven, Belgium</li>
 </ul>
 </main>
-<footer><div class="wrap">This is a personal website, not an official QUT page. This site uses Cloudflare Web Analytics, which does not use cookies. Last updated: December 2026.</div></footer>
+<footer><div class="wrap">This is a personal website, not an official QUT page. This site uses Cloudflare Web Analytics, which does not use cookies. Last updated: January 2027.</div></footer>
 <script src="site.js"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "ed73507656ba43738eea0dab2c0a6bfa"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
