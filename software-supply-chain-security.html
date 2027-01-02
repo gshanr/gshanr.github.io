@@ -76,6 +76,8 @@
 </ul>
 <p>A package can disguise its code, but to steal a file it must still open that file, and the operating system can record this. My team's tool, <a href="projects.html#dysec">DySec</a>, collects these records while a package is installed and run. A machine learning model then flags packages that behave like malware.</p>
 <p>Neither method finds everything, so we use both. Our reports have led PyPI to remove malicious packages, and we publish <a href="research.html#disclosures">the list of packages and what they did</a>.</p>
+<h2>Malicious or benign? The line is not always clear</h2>
+<p>What has surprised me most in this work is how unclear the boundary between malicious and benign packages remains. Some packages show the same signs as malware, but they are benign. They are tools with more than one purpose, and the behaviour that looks suspicious is part of what they are made to do.</p>
 <h2>What your organisation can do</h2>
 <p>These steps draw on guidance from OWASP and the <a href="https://www.ncsc.gov.uk/sites/default/files/2026-07/Software-supply-chain-attacks-check-your-dependencies.pdf">UK National Cyber Security Centre</a>:</p>
 <ol>
